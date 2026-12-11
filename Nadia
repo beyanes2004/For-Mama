@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Quiz for Nadia 💗</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Trebuchet MS', sans-serif;
+  background: linear-gradient(135deg, #ffe0ec, #f8b9d0, #fff0f5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: #71364f;
+}
+
+.container {
+  background: rgba(255,255,255,0.88);
+  width: 100%;
+  max-width: 430px;
+  padding: 30px 23px;
+  border-radius: 28px;
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(160,65,105,0.18);
+}
+
+.heart {
+  font-size: 43px;
+  animation: beat 1.2s infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+
+h1 {
+  color: #d94d83;
+  font-size: 27px;
+}
+
+.subtitle {
+  color: #a66b83;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.progress {
+  background: #f9d4e3;
+  height: 9px;
+  border-radius: 20px;
+  margin: 25px 0;
+  overflow: hidden;
+}
+
+#bar {
+  background: #e85c94;
+  height: 100%;
+  width: 0%;
+  transition: 0.4s;
+}
+
+#question {
+  font-size: 19px;
+  margin: 25px 0;
+  line-height: 1.5;
+}
+
+.option {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 11px 0;
+  border: 2px solid #f5c4d8;
+  background: #fff7fa;
+  color: #87435f;
+  border-radius: 16px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.option:hover {
+  background: #ffe0ec;
+  transform: scale(1.02);
+}
+
+.option.selected {
+  background: #f8b4ce;
+  border-color: #df528b;
+}
+
+#next {
+  display: none;
+  background: #df528b;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 14px 35px;
+  font-size: 16px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+#next:hover {
+  background: #c83c76;
+}
+
+.footer {
+  font-size: 12px;
+  margin-top: 25px;
+  color: #bd849d;
+}
+
+#result {
+  display: none;
+  line-height: 1.8;
+}
+
+.final-heart {
+  font-size: 55px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="quiz">
+
+  <div class="heart">💗</div>
+
+  <h1>A Little Quiz for Nadia</h1>
+
+  <p class="subtitle">
+    10 questions, a little romance, some laughs,
+    and a few deep thoughts. Ready? 🎀
+  </p>
+
+  <div class="progress">
+    <div id="bar"></div>
+  </div>
+
+  <p id="counter">Question 1 of 10</p>
+
+  <h2 id="question"></h2>
+
+  <div id="options"></div>
+
+  <button id="next" onclick="nextQuestion()">
+    Next 💕
+  </button>
+
+  <p class="footer">Made with a little love ♡</p>
+
+</div>
+
+<div id="result">
+
+  <div class="final-heart">💖</div>
+
+  <h1>You did it, Nadia!</h1>
+
+  <p>
+    Congratulations on surviving all 10 questions 😂
+  </p>
+
+  <p>
+    Life is full of random moments, silly laughs,
+    unexpected surprises and beautiful memories.
+  </p>
+
+  <h2 style="color:#df528b">
+    Never stop being you. 🥹💕
+  </h2>
+
+  <p>
+    And remember... you owe me a hug for completing
+    this quiz! 🤨💗
+  </p>
+
+  <p class="footer">The end... or maybe just the beginning ♡</p>
+
+  <button id="next" style="display:inline-block"
+  onclick="location.reload()">
+    Play Again 🎀
+  </button>
+
+</div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+q: "1. If we could spend an entire day together, what would you choose? 💕",
+a: ["A cute little date 🥹", "Watching movies and cuddling 🍿", "Going on a random adventure 😂", "Doing absolutely nothing together ❤️"]
+},
+
+{
+q: "2. Who would win an argument between us? 😂",
+a: ["Obviously me 😌", "You, because you're stubborn 🤨", "Neither, we'd both forget why we argued", "We'd end up laughing"]
+},
+
+{
+q: "3. What's more important in a relationship? 🥺",
+a: ["Trust and honesty 🤍", "Communication 💌", "Loyalty forever ❤️", "All of them, obviously!"]
+},
+
+{
+q: "4. If I suddenly turned into a cat, what would you do? 🐈",
+a: ["Adopt me immediately", "Feed me and take pictures", "Laugh at me forever 😂", "Still love me, hopefully 😭"]
+},
+
+{
+q: "5. What's your definition of a perfect love? 💗",
+a: ["Someone who understands me", "Someone who never gives up", "Someone I can be myself with", "Someone who makes ordinary days special"]
+},
+
+{
+q: "6. If we got lost together, what would happen? 😭",
+a: ["I'd find the way", "We'd panic together", "We'd ask someone for help", "We'd turn it into an adventure 😂"]
+},
+
+{
+q: "7. What's one thing that can make your whole day better? 🌷",
+a: ["A sweet message 💌", "A random surprise 🎁", "A long conversation 🥹", "Someone remembering the little things"]
+},
+
+{
+q: "8. What would you do if I stole all your food? 🍟",
+a: ["Fight me 😭", "Share it, but complain", "Order more food", "Steal mine back 😂"]
+},
+
+{
+q: "9. What's scarier? 👀",
+a: ["Losing someone important", "Being misunderstood", "Not saying what you really feel", "A relationship without trust"]
+},
+
+{
+q: "10. One last question... what's the best part of being yourself? 🥹",
+a: ["My personality 💅", "My heart ❤️", "My sense of humor 😂", "Everything. I'm iconic 😌"]
+}
+
+];
+
+let current = 0;
+let selected = false;
+let answers = [];
+
+function showQuestion() {
+
+  selected = false;
+
+  document.getElementById("counter").innerText =
+    `Question ${current + 1} of 10`;
+
+  document.getElementById("bar").style.width =
+    `${current * 10}%`;
+
+  document.getElementById("question").innerText =
+    questions[current].q;
+
+  const options = document.getElementById("options");
+  options.innerHTML = "";
+
+  questions[current].a.forEach((answer, index) => {
+
+    const btn = document.createElement("button");
+
+    btn.className = "option";
+    btn.innerText = answer;
+
+    btn.onclick = () => {
+
+      if (selected) return;
+
+      selected = true;
+      answers[current] = answer;
+
+      document.querySelectorAll(".option").forEach(b => {
+        b.classList.remove("selected");
+      });
+
+      btn.classList.add("selected");
+
+      document.getElementById("next").style.display = "inline-block";
+
+    };
+
+    options.appendChild(btn);
+
+  });
+
+  document.getElementById("next").innerText =
+    current === 9 ? "Finish 💖" : "Next 💕";
+
+  document.getElementById("next").style.display = "none";
+}
+
+function nextQuestion() {
+
+  if (!selected) return;
+
+  current++;
+
+  if (current < questions.length) {
+    showQuestion();
+  } else {
+
+    document.getElementById("quiz").style.display = "none";
+    document.getElementById("result").style.display = "block";
+
+  }
+
+}
+
+showQuestion();
+
+</script>
+
+</body>
+</html>
